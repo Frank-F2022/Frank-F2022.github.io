@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="BiWAM is a lightweight bimanual world-action model with arm-specific visual states and causal consequence-action interaction." />
+    <meta property="og:title" content="BiWAM: A Lightweight Bimanual World-Action Model with Causal Interaction Modeling" />
+    <meta property="og:description" content="Arm-specific visual states and action-conditioned consequences for coordinated bimanual manipulation." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://frank-f2022.github.io/projects/BiWAM/assets/figures/teaser.webp" />
+    <meta name="theme-color" content="#f3f7f7" />
+    <title>BiWAM: A Lightweight Bimanual World-Action Model</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23224950'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia' font-weight='bold' font-size='26' fill='white'%3EBi%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="assets/style.css?v=7" />
+    <script src="assets/site.js?v=6" defer></script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="masthead">
+      <div class="container topbar">
+        <a class="home-link" href="https://frank-f2022.github.io/"><span aria-hidden="true">←</span> Hongming Fu</a>
+        <nav class="section-nav" aria-label="Project sections">
+          <a href="#abstract">Abstract</a>
+          <a href="#method">Method</a>
+          <a href="#results">Results</a>
+          <a href="#videos">Demos</a>
+        </nav>
+      </div>
+    </div>
+    <header class="hero">
+      <div class="container hero-inner">
+        <h1><span class="title-brand">BiWAM</span>: A Lightweight Bimanual <span class="title-nowrap">World-Action</span> Model with Causal Interaction Modeling</h1>
+        <div class="authors" aria-label="Authors">
+          <span><a href="https://frank-f2022.github.io/">Hongming Fu</a><sup>1,2,*</sup></span>
+          <span>Yuqi Yang<sup>2,*</sup></span>
+          <span><a href="https://pikonguwu.github.io/academicpages.github.io/">Zhimu Zhou</a><sup>1,2</sup></span>
+          <span>Junsen Zhang<sup>3,2</sup></span>
+          <span>Yixin Lin<sup>1,2</sup></span>
+          <span>Binhua Zuo<sup>2,†</sup></span>
+          <span><a href="https://www.bozhao.me/">Bo Zhao</a><sup>1,†</sup></span>
+        </div>
+        <p class="affiliations"><span><sup>1</sup> Shanghai Jiao Tong University</span><span><sup>2</sup> Quicrobot</span><span><sup>3</sup> Zhejiang University</span></p>
+        <p class="author-note">* Equal contribution &nbsp;&nbsp; † Corresponding authors</p>
+        <p class="contact">{fuhongming, bo.zhao}@sjtu.edu.cn</p>
+        <nav class="resource-links" aria-label="Project resources">
+          <button class="resource resource-arxiv" type="button" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19 17 5M7 5l10 14M4 17l3 2m10-14 3 2"/></svg>
+            arXiv
+          </button>
+          <button class="resource resource-pdf" type="button" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H6V3h1Zm7 0v5h4M9 12h6m-6 4h6"/></svg>
+            PDF
+          </button>
+          <a class="resource resource-code" href="https://github.com/Frank-F2022/BiWAM" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="icon-fill" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.36-1.18-3.36-1.18-.45-1.16-1.1-1.47-1.1-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.64-1.33-2.22-.26-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.56 9.56 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+            Code
+          </a>
+          <a class="resource resource-video" href="#videos">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="m15 10 5-3v10l-5-3"/></svg>
+            Video
+          </a>
+          <button class="resource resource-bibtex" type="button" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h5V7H4v6Zm0 4c3 0 5-1 5-4m5 0h5V7h-5v6Zm0 4c3 0 5-1 5-4"/></svg>
+            BibTeX
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+      <section class="section section-first" id="overview">
+        <div class="container overview-grid">
+          <figure class="overview-figure">
+            <div class="figure-image teaser-panel teaser-panel--overview">
+              <img src="assets/figures/teaser.webp" alt="Both arms use the shared scene to learn visual states and predict the consequences of their joint actions" width="2200" height="2028" fetchpriority="high" />
+            </div>
+          </figure>
+          <div class="overview-summary">
+            <h2>BiWAM at a glance</h2>
+            <p>BiWAM learns arm-associated visual states and organizes predicted consequences with joint actions along a shared timeline.</p>
+            <div class="overview-metric">
+              <p class="metric-value">≈13%</p>
+              <p class="metric-label">of π<sub>0.5</sub>’s parameter count</p>
+              <p>BiWAM reaches 49.30% success in randomized RoboTwin 2.0 scenes after clean-only training, compared with 46.00% for π<sub>0.5</sub> in the paper.</p>
+            </div>
+            <a class="text-link" href="#results">See benchmark results <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="abstract">
+        <div class="container narrow">
+          <h2>Abstract</h2>
+          <div class="abstract-card">
+            <p>Bimanual manipulation requires each arm to adapt to scene changes caused by the actions of both arms. World-action models anticipate scene evolution, but scene-level supervision leaves each arm's interaction implicit, while terminal forecasting lacks direct supervision of the intermediate states relevant to later movements. We therefore introduce <strong>BiWAM</strong>, a lightweight bimanual world-action model that learns arm-specific visual states and models their evolution under joint actions through causal interaction modeling.</p>
+            <p>The model integrates three designs: (i) bimanual state learning, which aligns current and future states with a consistent description of each arm's interaction while preserving shared scene information; (ii) action-conditioned consequence prediction, which forecasts each arm's intermediate future state from the preceding candidate actions of both arms; and (iii) causal consequence-action interaction, which organizes joint actions and predicted consequences along a shared timeline, exposing each consequence only to subsequent action positions. Predictive states and coordinated actions are learned jointly. On RoboTwin 2.0, BiWAM (0.44B) achieves 71.18% and 49.30% success under clean and randomized conditions with clean-only training, surpassing π<sub>0.5</sub> at about 13% of its parameter count. BiWAM-L (0.84B) further improves success to 75.36% and 62.74% under the two conditions, respectively.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-muted" id="method">
+        <div class="container">
+          <h2>Method overview</h2>
+          <p class="section-lead">A shared visual-language encoder and action expert connect arm-specific states with intermediate consequences.</p>
+          <div class="method-grid">
+            <article><h3>Arm-associated states</h3><p>Each arm learns visual states from shared context, supervised by its head-view workspace and wrist view.</p></article>
+            <article><h3>Action-conditioned consequences</h3><p>Intermediate consequences are predicted from the preceding candidate actions of both arms.</p></article>
+            <article><h3>Causal interaction</h3><p>Time-aware attention connects each consequence to its preceding actions and makes it available to later action positions.</p></article>
+          </div>
+          <figure class="media-card">
+            <a class="figure-image" href="assets/figures/method.webp" target="_blank" rel="noopener" aria-label="Open the full-size BiWAM architecture figure">
+              <img src="assets/figures/method.webp" alt="BiWAM architecture: arm-associated state learning, shared action expert, and causal consequence-action interaction" width="2400" height="969" loading="lazy" />
+            </a>
+            <figcaption class="figure-caption"><span>Arm-specific queries read the shared scene. A shared action expert processes both arms' states, candidate actions, and consequence queries.</span><a class="text-link" href="assets/figures/method.webp" target="_blank" rel="noopener">View full figure <span aria-hidden="true">↗</span></a></figcaption>
+          </figure>
+          <figure class="mask-card">
+            <a class="figure-image" href="assets/figures/mask.webp" target="_blank" rel="noopener" aria-label="Open the full-size temporal attention mask">
+              <img src="assets/figures/mask.webp" alt="Temporal attention mask between action and consequence tokens" width="1400" height="1249" loading="lazy" />
+            </a>
+            <figcaption>
+              <strong>Temporal attention</strong>
+              <p>Visibility depends on the action position <var>p</var> and the consequence offset <var>τ</var>.</p>
+              <dl class="mask-rules">
+                <div><dt><var>p</var> &lt; <var>τ</var></dt><dd>The consequence reads the preceding joint actions.</dd></div>
+                <div><dt><var>p</var> ≥ <var>τ</var></dt><dd>The action can read the predicted consequence.</dd></div>
+              </dl>
+              <a class="text-link" href="assets/figures/mask.webp" target="_blank" rel="noopener">View full figure <span aria-hidden="true">↗</span></a>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section" id="results">
+        <div class="container">
+          <h2>RoboTwin 2.0 results</h2>
+          <p class="section-lead">BiWAM and BiWAM-L train on 2,500 clean demonstrations across 50 tasks.</p>
+          <p class="results-highlight">BiWAM improves randomized success by <strong>3.30 percentage points</strong> over π<sub>0.5</sub> with about <strong>13% of its parameter count</strong>.</p>
+          <div class="results-grid">
+            <div class="results-table-wrap">
+              <table class="results-table" aria-describedby="gain-scale">
+                <caption>Clean-only training · Success rates (%)</caption>
+                <thead><tr><th scope="col">Model</th><th scope="col">Parameters</th><th scope="col">Clean</th><th scope="col">Randomized</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">π<sub>0.5</sub></th>
+                    <td>3.30B</td>
+                    <td><span class="score">70.70%</span><span class="score-gain">0.00 pp</span></td>
+                    <td><span class="score">46.00%</span><span class="score-gain">0.00 pp</span></td>
+                  </tr>
+                  <tr class="ours standard-model">
+                    <th scope="row">BiWAM</th>
+                    <td>0.44B</td>
+                    <td><span class="score">71.18%</span><span class="score-gain" style="--gain: 0.48">+0.48 pp</span></td>
+                    <td><span class="score">49.30%</span><span class="score-gain" style="--gain: 3.30">+3.30 pp</span></td>
+                  </tr>
+                  <tr class="ours">
+                    <th scope="row">BiWAM-L</th>
+                    <td>0.84B</td>
+                    <td><strong class="score">75.36%</strong><span class="score-gain" style="--gain: 4.66">+4.66 pp</span></td>
+                    <td><strong class="score">62.74%</strong><span class="score-gain" style="--gain: 16.74">+16.74 pp</span></td>
+                  </tr>
+                </tbody>
+              </table>
+              <p class="table-note" id="gain-scale">Bars show gains over π<sub>0.5</sub> in percentage points (0–20 pp).</p>
+            </div>
+            <figure class="media-card">
+              <div class="figure-image teaser-panel teaser-panel--results">
+                <img src="assets/figures/teaser.webp" alt="RoboTwin compares success rate against parameter count in clean and randomized scenes" width="2200" height="2028" loading="lazy" />
+              </div>
+              <figcaption class="figure-caption">Success rate and parameter count</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-accent" id="videos">
+        <div class="container">
+          <h2>Real-world comparisons</h2>
+          <div class="video-card">
+            <div class="video-player">
+              <div class="video-heading">
+                <h3 id="video-title" aria-live="polite">Purple soft parcel · label up</h3>
+                <div class="video-pagination" aria-label="Video navigation">
+                  <button class="video-step" id="video-previous" type="button" aria-label="Previous video" disabled>←</button>
+                  <span id="video-count" aria-live="polite">1 / 9</span>
+                  <button class="video-step" id="video-next" type="button" aria-label="Next video">→</button>
+                </div>
+              </div>
+              <div class="video-stage">
+                <video id="demo-video" aria-labelledby="video-title" muted loop playsinline preload="none" poster="assets/posters/01_soft_parcel_purple_face_up.jpg" width="1280" height="600">
+                  Your browser does not support embedded video.
+                </video>
+                <button class="video-start" id="video-start" type="button" hidden><span aria-hidden="true">▶</span> Play video</button>
+              </div>
+            </div>
+            <div class="clip-groups" role="group" aria-label="Task demonstrations">
+              <section class="clip-group" aria-labelledby="soft-parcels">
+                <h3 class="clip-label" id="soft-parcels">Soft-parcel sorting</h3>
+                <p class="clip-description">Move a soft parcel from left to right, flipping it when needed so the label ends face up.</p>
+                <div class="clip-buttons">
+                  <button class="clip active" type="button" aria-pressed="true" data-title="Purple soft parcel · label up" data-file="01_soft_parcel_purple_face_up">Purple · up</button>
+                  <button class="clip" type="button" aria-pressed="false" data-title="Teal soft parcel · label up" data-file="02_soft_parcel_teal_face_up">Teal · up</button>
+                  <button class="clip" type="button" aria-pressed="false" data-title="Purple soft parcel · label down" data-file="03_soft_parcel_purple_face_down">Purple · down</button>
+                  <button class="clip" type="button" aria-pressed="false" data-title="Teal soft parcel · label down" data-file="04_soft_parcel_teal_face_down">Teal · down</button>
+                </div>
+              </section>
+              <section class="clip-group" aria-labelledby="rigid-parcels">
+                <h3 class="clip-label" id="rigid-parcels">Rigid-parcel sorting</h3>
+                <p class="clip-description">Transfer a rigid carton from left to right. Turn it over if the label starts face down.</p>
+                <div class="clip-buttons">
+                  <button class="clip" type="button" aria-pressed="false" data-title="Red-marked carton · label up" data-file="05_hard_box_red_marked_face_up">Red-marked · up</button>
+                  <button class="clip" type="button" aria-pressed="false" data-title="Red-marked carton · label down" data-file="06_hard_box_red_marked_face_down">Red-marked · down</button>
+                  <button class="clip" type="button" aria-pressed="false" data-title="Damaged carton · label up" data-file="07_hard_box_damaged_face_up">Damaged · up</button>
+                  <button class="clip" type="button" aria-pressed="false" data-title="Damaged carton · label down" data-file="08_hard_box_damaged_face_down">Damaged · down</button>
+                </div>
+              </section>
+              <section class="clip-group" aria-labelledby="box-and-toy">
+                <h3 class="clip-label" id="box-and-toy">Box and toy</h3>
+                <p class="clip-description">Use both arms to shape a cardboard box, place a toy inside, and fold the flaps.</p>
+                <div class="clip-buttons">
+                  <button class="clip" type="button" aria-pressed="false" data-title="Fold the box and place the toy" data-file="09_fold_box_and_place_toy">Fold box · place toy</button>
+                </div>
+              </section>
+            </div>
+            <p class="video-note">Each clip shows four π<sub>0.5</sub> trials in the top row and four BiWAM trials in the bottom row. Each panel displays its own elapsed time and recorded outcome labels.</p>
+            <noscript><p><a href="assets/videos/01_soft_parcel_purple_face_up.mp4">Open the soft-parcel video</a> or <a href="assets/videos/09_fold_box_and_place_toy.mp4">open the box-and-toy video</a>.</p></noscript>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer><div class="container"><a href="https://frank-f2022.github.io/">Hongming Fu's homepage</a><a href="#top">Back to top <span aria-hidden="true">↑</span></a></div></footer>
+  </body>
+</html>
