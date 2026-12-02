@@ -93,3 +93,24 @@
   }, { threshold: 0.4 });
   observer.observe(video);
 })();
+
+(() => {
+  const code = document.getElementById("bibtex-code");
+  const copy = document.getElementById("bibtex-copy");
+  const status = document.getElementById("bibtex-status");
+
+  copy.hidden = false;
+  copy.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      status.textContent = "BibTeX copied.";
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(code);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      status.textContent = "BibTeX selected. Use your device’s Copy command.";
+    }
+  });
+})();
